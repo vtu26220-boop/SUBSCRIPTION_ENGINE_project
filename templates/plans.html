@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1 class="section-title center">Choose Your Membership Plan</h1>
+
+<div class="plans-grid">
+    {% for plan in plans %}
+    <div class="plan-card {% if plan.plan_name == 'Standard' %}featured{% endif %}">
+        {% if plan.plan_name == 'Standard' %}
+        <div class="badge">Most Popular</div>
+        {% endif %}
+
+        <h2>{{ plan.plan_name }}</h2>
+        <div class="price">₹{{ plan.price }}</div>
+        <div class="duration">{{ plan.duration }}</div>
+
+        <ul>
+            {% if plan.plan_name == 'Basic' %}
+                <li>1 Screen</li>
+                <li>SD Quality</li>
+                <li>Email Support</li>
+                <li>Access to 2 apps</li>
+            {% elif plan.plan_name == 'Standard' %}
+                <li>2 Screens</li>
+                <li>HD Quality</li>
+                <li>Priority Support</li>
+                <li>Access to 4 apps</li>
+            {% elif plan.plan_name == 'Premium' %}
+                <li>4 Screens</li>
+                <li>4K Quality</li>
+                <li>24/7 Support</li>
+                <li>Access to all apps</li>
+            {% endif %}
+        </ul>
+
+        <a href="{{ url_for('payment', plan_id=plan.id) }}" class="primary-btn full-btn">Choose Plan</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

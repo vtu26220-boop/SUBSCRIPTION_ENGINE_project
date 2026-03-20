@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="profile-card">
+    <div class="profile-header">
+        <div class="profile-left">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="profile-logo">
+            <div>
+                <h1>Profile</h1>
+                <p>Subscription Membership Portal</p>
+            </div>
+        </div>
+
+        <div class="profile-user">👤 {{ user }}</div>
+    </div>
+
+    <div class="details-box">
+        <div>
+            <span>Username</span>
+            <h3>{{ user }}</h3>
+        </div>
+        <div>
+            <span>Status</span>
+            <h3>Active</h3>
+        </div>
+        <div>
+            <span>Joined</span>
+            <h3>{{ user_data.created_at }}</h3>
+        </div>
+    </div>
+
+    <div class="action-row">
+        <a href="{{ url_for('plans_page') }}" class="primary-btn">Start / Continue Plan</a>
+        <a href="{{ url_for('history') }}" class="secondary-btn">Subscription History</a>
+        <a href="{{ url_for('logout') }}" class="secondary-btn">Logout</a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="history-card">
+    <h1>Subscription History</h1>
+
+    {% if history %}
+    <table>
+        <tr>
+            <th>Plan</th>
+            <th>Amount</th>
+            <th>Payment Method</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+
+        {% for item in history %}
+        <tr>
+            <td>{{ item.plan_name }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>{{ item.payment_method }}</td>
+            <td>{{ item.payment_status }}</td>
+            <td>{{ item.subscribed_at }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No subscription history found.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

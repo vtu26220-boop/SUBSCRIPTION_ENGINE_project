@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="payment-layout">
+    <div class="payment-card">
+        <h1>Payment Page</h1>
+        <p class="subtitle">Complete your payment for <strong>{{ plan.plan_name }}</strong></p>
+
+        <div class="payment-summary">
+            <h3>Plan Summary</h3>
+            <p><strong>Plan:</strong> {{ plan.plan_name }}</p>
+            <p><strong>Amount:</strong> ₹{{ plan.price }}</p>
+            <p><strong>Duration:</strong> {{ plan.duration }}</p>
+            <p><strong>Note:</strong> {{ plan.plan_name }} Plan Subscription</p>
+        </div>
+
+        <form method="POST" class="payment-form">
+            <label>Select Payment Method</label>
+            <select name="payment_method" id="payment_method" required onchange="togglePaymentFields()">
+                <option value="">-- Select Payment Method --</option>
+                <option value="UPI">UPI</option>
+                <option value="QR Code Scan">QR Code Scan</option>
+                <option value="Card">Card</option>
+                <option value="Net Banking">Net Banking</option>
+            </select>
+
+            <!-- UPI Fields -->
+            <div id="upi_fields" class="payment-fields" style="display: none;">
+                <label>UPI ID</label>
+                <input type="text" name="upi_id" placeholder="example@upi">
+
+                <label>UPI App</label>
+                <select name="upi_app">
+                    <option value="">Select UPI App</option>
+                    <option value="Google Pay">Google Pay</option>
+                    <option value="PhonePe">PhonePe</option>
+                    <option value="Paytm">Paytm</option>
+                    <option value="Amazon Pay">Amazon Pay</option>
+                </select>
+            </div>
+
+            <!-- Card Fields -->
+            <div id="card_fields" class="payment-fields" style="display: none;">
+                <label>Card Holder Name</label>
+                <input type="text" name="card_name" placeholder="Enter Card Holder Name">
+
+                <label>Card Number</label>
+                <input type="text" name="card_number" placeholder="1234 5678 9012 3456" maxlength="19">
+
+                <div class="row-2">
+                    <div>
+                        <label>Expiry Date</label>
+                        <input type="text" name="expiry_date" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div>
+                        <label>CVV</label>
+                        <input type="password" name="cvv" placeholder="123" maxlength="4">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Net Banking Fields -->
+            <div id="netbanking_fields" class="payment-fields" style="display: none;">
+                <label>Select Bank</label>
+                <select name="bank_name">
+                    <option value="">Select Bank</option>
+                    <option value="SBI">SBI</option>
+                    <option value="HDFC">HDFC</option>
+                    <option value="ICICI">ICICI</option>
+                    <option value="Axis Bank">Axis Bank</option>
+                    <option value="Canara Bank">Canara Bank</option>
+                    <option value="Union Bank">Union Bank</option>
+                </select>
+
+                <label>Account Holder Name</label>
+                <input type="text" name="account_holder" placeholder="Enter Account Holder Name">
+
+                <label>Account Number</label>
+                <input type="text" name="account_number" placeholder="Enter Account Number">
+
+                <label>IFSC Code</label>
+                <input type="text" name="ifsc_code" placeholder="Enter IFSC Code">
+            </div>
+
+            <!-- QR Info -->
+            <div id="qr_fields" class="payment-fields" style="display: none;">
+                <p class="small-text center-text">
+                    Scan the QR code shown on the right side and then click confirm payment.
+                </p>
+            </div>
+
+            <button type="submit">Confirm Payment</button>
+        </form>
+    </div>
+
+    <div class="qr-card">
+        <h2>Scan & Pay</h2>
+        <img src="{{ url_for('static', filename=qr_image) }}" alt="QR Code" class="qr-image">
+        <p><strong>UPI ID:</strong> subspro@upi</p>
+        <p><strong>Plan:</strong> {{ plan.plan_name }}</p>
+        <p><strong>Amount:</strong> ₹{{ plan.price }}</p>
+        <p class="small-text">Scan with GPay, PhonePe, Paytm, or any UPI app.</p>
+    </div>
+</div>
+
+<script>
+function togglePaymentFields() {
+    const method = document.getElementById("payment_method").value;
+
+    document.getElementById("upi_fields").style.display = "none";
+    document.getElementById("card_fields").style.display = "none";
+    document.getElementById("netbanking_fields").style.display = "none";
+    document.getElementById("qr_fields").style.display = "none";
+
+    if (method === "UPI") {
+        document.getElementById("upi_fields").style.display = "block";
+    } else if (method === "Card") {
+        document.getElementById("card_fields").style.display = "block";
+    } else if (method === "Net Banking") {
+        document.getElementById("netbanking_fields").style.display = "block";
+    } else if (method === "QR Code Scan") {
+        document.getElementById("qr_fields").style.display = "block";
+    }
+}
+</script>
+
+{% endblock %}

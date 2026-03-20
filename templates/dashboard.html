@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="hero-card">
+    <div>
+        <h1>Welcome, {{ user }}</h1>
+        <p>Manage your subscriptions in one professional dashboard.</p>
+    </div>
+    <a class="primary-btn" href="{{ url_for('plans_page') }}">Explore Plans</a>
+</div>
+
+<h2 class="section-title">Available Apps</h2>
+
+<div class="apps-grid">
+    {% for app in apps %}
+    
+    <a href="{{ url_for('plans_page') }}" class="app-link">
+        <div class="app-card">
+            <div class="app-icon">{{ app.icon }}</div>
+            <h3>{{ app.name }}</h3>
+            <p>{{ app.desc }}</p>
+        </div>
+    </a>
+    
+    {% endfor %}
+</div>
+
+{% endblock %}

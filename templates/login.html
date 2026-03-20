@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="page-logo">
+        <h1>Login</h1>
+        <p class="subtitle">Access your subscription dashboard</p>
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Enter Username" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="switch-text">New user? <a href="{{ url_for('register') }}">Register Here</a></p>
+    </div>
+</div>
+{% endblock %}
